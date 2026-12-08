@@ -213,7 +213,7 @@ Rules worth internalizing:
   env level free for future siblings. `upi/` is the first such sibling:
   `sites/*/*/upi/*` discovers UPI clusters, and the two literal segments
   keep the two globs from ever matching the same folder. Envs are a closed set
-  (`prod|prep|test`) and the only children of a site — a wrapper would only
+  (`prod|prep|test|dev`) and the only children of a site — a wrapper would only
   add depth. (The literal segment bounds the *subtree*; the `*`s bound the
   *depth*, because a `directories:` glob is matched segment by segment.
   That used to take a naming convention instead — §2.1.)
@@ -822,7 +822,7 @@ UPI Argo instance (`openshift-gitops-upi`); the UPI wrappers
    identity — adding one (the day1 repo) must not read as an app being
    recreated — but *losing* one is HARD, because it breaks resolution.
 
-   It also lints: env ∈ {prod,prep,test}, duplicate app names, leftover
+   It also lints: env ∈ {prod,prep,test,dev}, duplicate app names, leftover
    `{{...}}` placeholders, the frozen namespace line, depth-ambiguous `files:`
    globs, the four **exclusion rules** (§2.2 — schema, chart names, cluster
    names, no hub file), and — the new one — **day1 parity**: every MCE and hosted-cluster
@@ -974,8 +974,8 @@ sites/<site>/<env>/mces/<new-mce>/
 └── .gitkeep             # ONLY if the folder would otherwise be empty
 ```
 
-A new env is a new folder under the site — it **must** be `prod`, `prep` or
-`test` (the render check enforces this), and it needs nothing at all on the
+A new env is a new folder under the site — it **must** be `prod`, `prep`,
+`test` or `dev` (the render check enforces this), and it needs nothing at all on the
 day1 side, whose tree has no env level. A new site is a new folder under
 `sites/` here *and* a `sites/<site>/` in day1. Nothing to register in the
 platform; the globs match any site/env.

@@ -21,7 +21,7 @@ defaults/
     <chart>/
       <chart>.yaml            # deploy config (repourl, projectNamespace, syncPolicy, ...)
       values.yaml             # helm values applied on every hosted cluster
-      values-<env>.yaml       # optional: overrides for one env (prod | prep | test)
+      values-<env>.yaml       # optional: overrides for one env (prod | prep | test | dev)
       values-<cluster>.yaml   # optional: overrides for one specific cluster
 ```
 

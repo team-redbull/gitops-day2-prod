@@ -18,7 +18,7 @@ defaults/
     <chart>/
       <chart>.yaml         # deploy config (repourl, projectNamespace, syncPolicy, ...)
       values.yaml          # helm values applied on every MCE's in-cluster
-      values-<env>.yaml    # optional: overrides for one env (prod | prep | test)
+      values-<env>.yaml    # optional: overrides for one env (prod | prep | test | dev)
       values-<mce>.yaml    # optional: overrides for one specific MCE
 ```
 

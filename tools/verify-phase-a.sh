@@ -5,7 +5,7 @@
 # Phase A (CHANGES.md) adds two marker files to a sigs repo and changes nothing
 # else:
 #
-#   mces/<mce>/mce.yaml         env: prod|prep|test, site: <site>, ocpVersion: "<v>"
+#   mces/<mce>/mce.yaml         env: prod|prep|test|dev, site: <site>, ocpVersion: "<v>"
 #   mces/<mce>/<cluster>/hc.yaml                                   ocpVersion: "<v>"
 #
 # It is a HARD PRECONDITION for Phase B: at the moment Phase B merges, an MCE or
@@ -45,7 +45,7 @@
 
 set -uo pipefail
 
-ENVS_ALLOWED="prod prep test"
+ENVS_ALLOWED="prod prep test dev"
 # k8s label value: <=63 chars, alnum at both ends, [-_.] inside. env, site and
 # ocpVersion all become label values in Phase B's templates.
 LABEL_RE='^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$'
