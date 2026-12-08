@@ -377,7 +377,7 @@ values: |
   group:    <team>
   mce:      {{path.basename}}
   mcePath:  {{path}}          # e.g. sites/site1/prod/mces/ocp4-prod-mce-site1-a
-  env:      {{path[2]}}       # prod | prep | test
+  env:      {{path[2]}}       # prod | prep | test | dev
   site:     {{path[1]}}
 ```
 
@@ -759,7 +759,7 @@ none, so this app sits where `appProjectAppset`'s apps sit.
 | `mce` | `mcesAppset` (`{{path.basename}}`) | MCE cluster name | `clusters`, `operators`, `deploy` (label + `$day1` path) |
 | `mcePath` | `mcesAppset` (`{{path}}`) | MCE folder, repo-relative | `clustersAppset` glob, MCE-wide value slot |
 | `site` | `mcesAppset` / `upiAppset` (`{{path[1]}}`) | site | labels, `$day1` path, site value slots |
-| `env` | `mcesAppset` / `upiAppset` (`{{path[2]}}`) | `prod` \| `prep` \| `test` | labels, env value slots |
+| `env` | `mcesAppset` / `upiAppset` (`{{path[2]}}`) | `prod` \| `prep` \| `test` \| `dev` | labels, env value slots |
 | `mastertag` | a `$day1` value file (twice), then re-passed inline by `inClusterApp`; for UPI, the optional `$values/<clusterPath>/version.yaml` | `4.16.27-x86_64` | `inClusterApp`, `operators` — the only two that derive from it |
 | `cluster` | `clustersAppset` / `upiAppset` (`{{path.basename}}`) / literal `in-cluster` | destination cluster name | `operators`, `deploy` destination |
 | `clusterPath` | `clustersAppset` / `upiAppset` (`{{path}}`) / `<mcePath>/in-cluster` | the folder scanned for chart dirs | `operators` glob, cluster value slots |
@@ -1129,7 +1129,7 @@ have opposite expectations:
 Identity (name, destination, `releaseName`, `syncPolicy`, repo/branch) stays
 HARD, as do disappearing apps.
 
-It also lints: `env ∈ {prod,prep,test}`, duplicate app names, leftover
+It also lints: `env ∈ {prod,prep,test,dev}`, duplicate app names, leftover
 `{{...}}` placeholders, the frozen namespace line, depth-ambiguous `files:`
 globs, the four **exclusion rules** (§6.7 — schema, chart names, cluster
 names, no hub file), and **day1 parity** — every MCE and hosted-cluster folder

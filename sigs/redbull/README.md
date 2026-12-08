@@ -17,7 +17,7 @@ sigs/redbull/
 ├── sites/                              # WHERE things run (identity: site, env)
 │   └── <site>/                         # site1, five, ...
 │       ├── values.yaml                 # optional site-wide values (use sparingly)
-│       └── <env>/                      # prod | prep | test — nothing else
+│       └── <env>/                      # prod | prep | test | dev — nothing else
 │           ├── values.yaml             # optional site+env values
 │           ├── mces/
 │           │   └── <mce>/              # THE FOLDER IS THE MCE (no registry file)

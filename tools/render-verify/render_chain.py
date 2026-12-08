@@ -76,7 +76,7 @@ SIGS_MARKER = "/sigs/"
 CONTROL_FILES = {"defaults/hosted-clusters/exclusions.yaml",
                  "defaults/mces/exclusions.yaml",
                  "defaults/upi/exclusions.yaml"}
-ENVS_ALLOWED = {"prod", "prep", "test"}
+ENVS_ALLOWED = {"prod", "prep", "test", "dev"}
 # A UPI cluster's optional version file, in its own sigs folder. A regex, not
 # a glob: fnmatch's '*' would cross '/'.
 UPI_VERSION_RE = re.compile(r"^sites/[^/]+/[^/]+/upi/[^/]+/version\.yaml$")

@@ -992,7 +992,7 @@ defaults/
     <chart>/
       <chart>.yaml            # deploy config (repourl, projectNamespace, syncPolicy, ...)
       values.yaml             # helm values applied on every UPI cluster
-      values-<env>.yaml       # optional: overrides for one env (prod | prep | test)
+      values-<env>.yaml       # optional: overrides for one env (prod | prep | test | dev)
       values-<cluster>.yaml   # optional: overrides for one specific UPI cluster
 ```
 
@@ -1078,7 +1078,7 @@ the folders of the clusters that need it, not here.
 
 1. **Pick the folder**: `sites/<site>/<env>/upi/<cluster>/`, where `<cluster>`
    is B's cluster secret name (check 9). `<env>` is one of `prod`, `prep`,
-   `test`. The name need not contain the env: the folder position is what
+   `test`, `dev`. The name need not contain the env: the folder position is what
    sets `env` and `site`.
 2. **Optionally add `version.yaml`** (§6.3).
 3. **Add chart folders**, `<chart>/{<chart>.yaml, values.yaml}`, exactly as for
@@ -1089,7 +1089,7 @@ the folders of the clusters that need it, not here.
 5. **Review the MR by hand.** Nothing checks a sigs change offline in the
    air-gap, and every folder under `upi/` becomes an app:
    - the path is exactly `sites/<site>/<env>/upi/<cluster>/`, and `<env>` is
-     `prod`, `prep` or `test`;
+     `prod`, `prep`, `test` or `dev`;
    - `<cluster>` is in B's cluster secret list (check 9), is not `in-cluster`,
      and is not the name of an MCE or hosted cluster of any team;
    - `version.yaml`, if present, has exactly one key, `mastertag`, in the form
